@@ -177,3 +177,31 @@ pnpm test
 - API Gateway POS:
   - POST http://44.212.52.32:32000/v1/tokens
   - GET  http://44.212.52.32:32000/v1/tokens/{token}
+
+## Estructura de tablas
+
+### DynamoDB: Tabla `Tokens`
+
+| token (PK) | card_number | expiration_month | expiration_year | email | created_at | ttl |
+|------------|-------------|------------------|-----------------|-------|------------|-----|
+| string     | string      | number           | number          | string| timestamp  | number |
+
+*PK = Partition Key (clave primaria)*
+
+#### Ejemplo de registro DynamoDB
+
+![Registro DynamoDB](docs/dynamodb-registro.png)
+
+---
+
+### PostgreSQL: Tabla `token_audit`
+
+| id (PK) | event_type | token | pk | ip | at |
+|---------|------------|-------|----|----|----|
+| serial  | string     | string| string | string | timestamp |
+
+*PK = Primary Key*
+
+#### Ejemplo de registro PostgreSQL
+
+![Registro PostgreSQL](docs/postgres-registro.png)
