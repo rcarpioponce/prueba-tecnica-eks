@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-pos-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway-pos-api
+  template:
+    metadata:
+      labels:
+        app: gateway-pos-api
+    spec:
+      containers:
+        - name: api
+          image: 378898160048.dkr.ecr.us-east-1.amazonaws.com/gateway-pos-api:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: AWS_REGION
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: AWS_REGION
+            - name: DYNAMODB_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: DYNAMODB_ENDPOINT
+            - name: DYNAMODB_TABLE
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: DYNAMODB_TABLE
+            - name: PG_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: PG_HOST
+            - name: PG_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: PG_PORT
+            - name: PG_DB
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: PG_DB
+            - name: PG_USER
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: PG_USER
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: PG_PASSWORD
+            - name: PG_SECRET_ARN
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: PG_SECRET_ARN
+            - name: ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-pos-env
+                  key: ENCRYPTION_KEY
+# Puedes agregar aquí la configuración de IRSA si usas roles para acceso a DynamoDB

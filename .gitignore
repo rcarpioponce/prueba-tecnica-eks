@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Build y salida de TypeScript
+/dist/
+
+# Cobertura de tests
+/coverage/
+
+# Variables de entorno y secretos
+.env
+
+# Logs
+*.log
+
+# Datos persistentes de Docker
+/docker/data/
+/dockers/
+
+# Archivos temporales
+*.tmp
+
+# Ignorar archivos de sistema
+.DS_Store
+Thumbs.db
